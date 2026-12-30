@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私权政策 — 栖账 StillLedger</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="ui.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="栖账 StillLedger 首页">
+        <img class="brand-mark" src="mark.svg" alt="" width="36" height="36">
+        <span class="brand-text">
+          <span class="brand-zh">栖账</span>
+          <span class="brand-en">StillLedger</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <svg class="nav-toggle-icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+        <svg class="nav-toggle-icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+        <span>菜单</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a class="nav-link" href="index.html">返回首页</a>
+        <a class="nav-link" href="index.html#demo">示例账本</a>
+        <a class="nav-link nav-link-policy" href="privacy.html">隐私权政策</a>
+        <a class="nav-link" href="terms.html">使用条款</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="legal-hero" aria-labelledby="legal-title">
+      <div class="container legal-hero-inner">
+        <div class="legal-breadcrumb">
+          <a href="index.html">栖账首页</a>
+          <span>说明文档</span>
+        </div>
+        <h1 class="legal-title" id="legal-title">隐私权政策</h1>
+        <p class="legal-subtitle">栖账 StillLedger · 更新于 <time datetime="2026-12-27">2026 年 12 月 27 日</time></p>
+      </div>
+    </section>
+
+    <section class="legal-main">
+      <div class="container">
+        <div class="legal-sheet">
+          <article class="legal-article"><p>这份政策适用于栖账 StillLedger 的 Windows 桌面应用和产品介绍网站。你可以在本机记账。只有你选择相应功能后，栖账才会用 Google Drive 直连同步，或向你接入的 AI 客户端提供账本数据。</p>
+
+<h2>网站与本地账本</h2>
+<p>网站里的金额、交易和账单全部为虚构示例。网页在浏览器内计算结果，无需登录，不读取你的账本，不连接 Google Drive，也没有广告、分析脚本或跟踪 Cookie。离线打开时，浏览内容和切换示例都无需联网。若通过托管网站访问，托管服务商可能为传送页面和保障安全处理 IP 地址、请求时间和浏览器信息。</p>
+<p>桌面应用在本机保存你录入或导入的交易、账户、持仓、账单计划、凭证和变更历史，用于记账、统计、核对与恢复。截图识别使用本机 Windows OCR。支持的设备可启用 Windows EFS 保护本地文件，实际加密状态以设备设置为准。</p>
+
+<h2>Google Drive 权限与用途</h2>
+<p>选择直连同步时，栖账会通过系统浏览器请求 Google 授权。唯一申请的 Drive 权限是 <code>https://www.googleapis.com/auth/drive.appdata</code>。栖账用它在自己的<a href="https://developers.google.com/workspace/drive/api/guides/appdata" rel="noreferrer">应用数据文件夹</a>内查找、读取和写入同步文件。这项权限不允许栖账浏览或读取云盘中的其他文件。</p>
+<p>首次同步会写入账本快照，后续传输变更前后的记录和设备同步状态。数据可能包含交易金额、商户、备注、账户、持仓及计划。原始导入行和 AI 交接便笺不随这条通道同步。栖账在本机用 AES-256-GCM 加密内容，再交给 Google Drive 存储。已配置相同同步密钥的设备下载后在本机解密，用于更新账本、识别重复变更和核对冲突。Google 仍能处理文件名、大小和更新时间等元数据。</p>
+<p>应用将授权凭据保存在本机，并使用 Windows 账户保护机制加以保护，以便你允许的同步任务在后台运行。同步密钥 <code>.qsk</code> 请另行离线保管。</p>
+
+<h2>备份与其他服务</h2>
+<p>选择桌面目录模式时，栖账会将加密同步文件写入预设的「栖账同步」目录，由已登录的 Google Drive 桌面版上传。此模式使用桌面版自身的账号和权限。切换同步方式不会清除另一种方式已保存的文件。</p>
+<p>账本备份与同步分别管理。加密备份可以包含完整数据库、审计记录、原始导入行和交接便笺。凭证文件单独加密备份。备份恢复密钥 <code>.qkey</code> 与同步密钥用途不同，请分开保管。</p>
+<p>只有在你另行配置 MCP 客户端后，它才可以通过栖账的工具读写账本。客户端读取的记录可能进入其模型上下文并由对应的服务商处理。请只连接你信任的工具，并查看其隐私设置。启用 Google Drive 同步本身不会把账本发给 AI 服务。</p>
+<p>栖账仅为提供你选择的同步功能使用 Google API 数据，不出售这些数据，不用于广告、用户画像或通用模型训练。通过 Google API 获取的信息，其使用和向其他应用的传输遵循 <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noreferrer">Google API 服务用户数据政策</a>，包括其中的有限使用要求。</p>
+
+<h2>保留、撤销授权与删除</h2>
+<p>本地账本、同步文件和历史备份会保留到你主动清理相应副本。删除一笔交易后，它的旧版本仍可能存在于审计记录、同步历史和备份中。若要彻底清理，请先停止所有设备的同步和自动备份，避免数据重新上传。</p>
+<ul>
+<li><strong>停止自动同步</strong>　关闭同步中心的自动同步会停用登录自启动，已有授权和历史文件仍会保留。</li>
+<li><strong>撤销 Google 授权</strong>　在<a href="https://myaccount.google.com/connections" rel="noreferrer">Google 账号的第三方连接</a>中找到栖账对应的应用，移除其访问权限。这一步不会删除已保存的文件。成功切换到桌面目录模式后，应用会清除本机的直连凭据。</li>
+<li><strong>删除云端同步数据</strong>　在 Google Drive 网页版的「设置」中打开「管理应用」，找到对应应用后，从「选项」中删除隐藏的应用数据。请先确认无需再用它恢复账本。可查阅 <a href="https://support.google.com/drive/answer/6374270?hl=zh-Hans" rel="noreferrer">Google 的清理说明</a>。</li>
+<li><strong>删除其他副本</strong>　退出应用后，分别清理各台电脑中的本机账本、导出文件、凭证和备份。同步目录及云盘回收站也需单独检查。第三方服务中的副本按对应服务的政策处理。</li>
+</ul>
+
+<h2>政策更新与联系</h2>
+<p>数据处理方式发生变化时，本页会注明更新日期。若增加 Google 数据用途，会在使用前另行说明并请求相应同意。有关授权或隐私的问题，请通过 Google 授权页面中栖账列出的用户支持邮箱联系开发者。请勿在邮件中附上账本、令牌、密钥或完整凭证。</p></article>
+        </div>
+
+        <nav class="legal-doc-switch" aria-label="相关文档导航">
+          <span>其他相关说明</span>
+          <div class="legal-doc-links">
+            <a href="index.html">栖账首页</a>
+            <a href="privacy.html">隐私权政策</a>
+            <a href="terms.html">使用条款</a>
+          </div>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="mark.svg" alt="" width="32" height="32">
+        <div>
+          <span class="footer-brand-name">栖账 StillLedger</span>
+          <span class="footer-brand-sub">面向个人使用的 Windows 桌面记账软件</span>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="index.html">首页</a>
+        <a href="privacy.html">隐私权政策</a>
+        <a href="terms.html">使用条款</a>
+      </nav>
+
+      <p class="footer-meta">本页面为离线产品介绍与 Google Drive OAuth 隐私说明，不提供在线账号、下载分发或远程服务器。</p>
+    </div>
+  </footer>
+</body>
+</html>
